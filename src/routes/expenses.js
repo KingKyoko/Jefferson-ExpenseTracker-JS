@@ -16,9 +16,11 @@ export function expenseRoutes(ledger) {
 
   router.get('/:id', (req, res) => {
     const expense = ledger.findById(req.params.id);
+
     if (!expense) {
       return res.status(404).json({ error: 'Expense not found' });
     }
+
     res.json(expense);
   });
 
@@ -29,9 +31,11 @@ export function expenseRoutes(ledger) {
 
   router.put('/:id', (req, res) => {
     const expense = ledger.update(req.params.id, toExpense(req.body));
+
     if (!expense) {
       return res.status(404).json({ error: 'Expense not found' });
     }
+
     res.json(expense);
   });
 
@@ -39,6 +43,7 @@ export function expenseRoutes(ledger) {
     if (!ledger.delete(req.params.id)) {
       return res.status(404).json({ error: 'Expense not found' });
     }
+
     res.status(204).end();
   });
 
